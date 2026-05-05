@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VECO — Representación Legal Especializada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0c0c0d;
+    --ink-2:#1a1a1c;
+    --ink-3:#2a2a2d;
+    --line:#33333a;
+    --paper:#f4f1ec;
+    --paper-2:#ebe7e0;
+    --paper-3:#dad5cc;
+    --muted:#6b6b70;
+    --gold:#9a8f7a; /* warm taupe — used sparingly as a "grayed gold" */
+    --serif:'Cormorant Garamond', 'Times New Roman', serif;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* ============== NAV ============== */
+  .nav{
+    position:fixed;top:18px;left:50%;transform:translateX(-50%);
+    width:min(1280px, calc(100% - 32px));
+    background:rgba(12,12,13,0.78);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:999px;
+    padding:10px 14px 10px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    z-index:100;
+    color:#f6f3ee;
+  }
+  .nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:0.06em}
+  .nav-logo img{height:34px;width:auto;filter:brightness(0) invert(1);opacity:0.95}
+
+  .nav-links{display:flex;gap:6px}
+  .nav-links a{
+    padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:400;
+    color:rgba(246,243,238,0.75);transition:.2s;
+  }
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,0.06)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#f6f3ee;color:#0c0c0d;
+    padding:8px 8px 8px 18px;border-radius:999px;font-weight:500;font-size:13.5px;
+    transition:.2s;
+  }
+  .nav-cta:hover{background:#fff;transform:translateY(-1px)}
+  .nav-cta .arrow{
+    width:30px;height:30px;border-radius:50%;
+    background:#0c0c0d;color:#f6f3ee;display:grid;place-items:center;
+    transition:.3s;
+  }
+  .nav-cta:hover .arrow{transform:rotate(-45deg)}
+
+  /* ============== HERO ============== */
+  .hero{
+    position:relative;min-height:100vh;
+    background:#0c0c0d;
+    color:#f6f3ee;
+    overflow:hidden;
+    border-bottom-left-radius:32px;border-bottom-right-radius:32px;
+    padding:120px 48px 0;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(154,143,122,0.22), transparent 55%),
+      radial-gradient(ellipse at 10% 80%, rgba(255,255,255,0.04), transparent 50%);
+    pointer-events:none;
+  }
+  .hero-grain{
+    position:absolute;inset:0;opacity:0.25;mix-blend-mode:overlay;pointer-events:none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end;
+    min-height:calc(100vh - 120px);
+    padding-bottom:48px;
+  }
+  .hero-copy{padding-bottom:20px}
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid rgba(246,243,238,0.18);
+    background:rgba(246,243,238,0.04);
+    padding:7px 14px 7px 10px;border-radius:999px;font-size:12px;letter-spacing:0.05em;
+    color:rgba(246,243,238,0.85);text-transform:uppercase;
+  }
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:#9a8f7a;box-shadow:0 0 0 4px rgba(154,143,122,0.18)}
+  h1.hero-title{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(48px, 6.6vw, 96px);
+    line-height:0.98;letter-spacing:-0.01em;
+    margin:24px 0 20px;
+    text-wrap:pretty;
+  }
+  h1.hero-title .it{font-style:italic;font-weight:400;color:#cfc8b9}
+  .hero-sub{
+    max-width:480px;font-size:15.5px;line-height:1.65;
+    color:rgba(246,243,238,0.72);font-weight:300;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:10px 10px 10px 22px;border-radius:999px;font-size:14px;font-weight:500;
+    transition:.25s;
+  }
+  .btn .arrow{
+    width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;transition:.3s;
+  }
+  .btn-primary{background:#f6f3ee;color:#0c0c0d}
+  .btn-primary .arrow{background:#0c0c0d;color:#f6f3ee}
+  .btn-primary:hover{background:#fff}
+  .btn-primary:hover .arrow{transform:rotate(-45deg)}
+  .btn-ghost{background:transparent;color:#f6f3ee;border:1px solid rgba(246,243,238,0.2)}
+  .btn-ghost .arrow{background:#f6f3ee;color:#0c0c0d}
+  .btn-ghost:hover{border-color:rgba(246,243,238,0.5)}
+  .btn-ghost:hover .arrow{transform:rotate(-45deg)}
+
+  .hero-photo{
+    position:relative;align-self:end;
+    height:78vh;max-height:780px;min-height:520px;
+    border-radius:24px;overflow:hidden;
+    background:#1a1a1c;
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(0.15) contrast(1.05)}
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(12,12,13,0.6));
+  }
+  .hero-photo .badge{
+    position:absolute;left:24px;top:24px;z-index:3;
+    background:rgba(12,12,13,0.55);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.12);
+    padding:10px 14px;border-radius:14px;
+    display:flex;align-items:center;gap:10px;color:#f6f3ee;font-size:12px;letter-spacing:0.04em;
+  }
+  .hero-photo .badge svg{width:14px;height:14px}
+
+  /* stats strip */
+  .hero-stats{
+    position:relative;z-index:2;
+    max-width:1320px;margin:0 auto;
+    border-top:1px solid rgba(246,243,238,0.12);
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:32px 0 40px;
+  }
+  .stat{padding:0 28px;border-left:1px solid rgba(246,243,238,0.08);color:#f6f3ee}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat .num{font-family:var(--serif);font-size:48px;font-weight:500;line-height:1;display:flex;align-items:baseline;gap:6px}
+  .stat .num .ico{width:22px;height:22px;color:#9a8f7a;margin-right:8px;align-self:center}
+  .stat .lbl{margin-top:10px;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(246,243,238,0.6);font-weight:400}
+
+  /* ============== SCROLL ANIMATION SECTION (collage) ============== */
+  .scroll-anim{
+    position:relative;height:200vh;
+    background:#0c0c0d;
+  }
+  .scroll-anim-sticky{
+    position:sticky;top:0;height:100vh;
+    overflow:hidden;color:#f6f3ee;
+  }
+  .scroll-anim-sticky::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(154,143,122,0.18), transparent 55%),
+      radial-gradient(ellipse at 10% 90%, rgba(246,243,238,0.05), transparent 50%);
+    pointer-events:none;
+  }
+  .sa-bgword{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-family:var(--serif);font-weight:500;font-style:italic;
+    font-size:clamp(180px, 28vw, 420px);line-height:0.85;letter-spacing:-0.04em;
+    color:rgba(246,243,238,0.04);white-space:nowrap;pointer-events:none;
+    will-change:transform;
+  }
+  .sa-stage{
+    position:relative;z-index:2;
+    height:100%;max-width:1320px;margin:0 auto;padding:80px 48px 80px;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .sa-text{will-change:transform}
+  .sa-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(246,243,238,0.6);margin-bottom:24px;
+  }
+  .sa-eyebrow::before{content:"";width:32px;height:1px;background:#9a8f7a}
+  .sa-text h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(40px, 5.2vw, 80px);line-height:1.0;letter-spacing:-0.015em;color:#f6f3ee;
+  }
+  .sa-text h2 .it{font-style:italic;color:#9a8f7a;font-weight:400}
+  .sa-text h2 .big{display:block;font-weight:600}
+  .sa-text p{
+    margin-top:28px;max-width:420px;font-size:15px;line-height:1.7;color:rgba(246,243,238,0.65);font-weight:300;
+  }
+  .sa-pillars{margin-top:36px;display:flex;flex-direction:column;gap:18px;max-width:440px}
+  .sa-pillar{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(246,243,238,0.1)}
+  .sa-pillar .num{font-family:var(--serif);font-size:14px;color:#9a8f7a;flex-shrink:0;width:30px;font-style:italic}
+  .sa-pillar .body{flex:1}
+  .sa-pillar h4{font-family:var(--serif);font-weight:500;font-size:20px;color:#f6f3ee;margin-bottom:4px}
+  .sa-pillar p{margin:0;font-size:13px;line-height:1.55;color:rgba(246,243,238,0.55)}
+  /* collage */
+  .sa-collage{
+    position:relative;height:78vh;max-height:680px;min-height:400px;
+  }
+  .sa-frame{
+    position:absolute;border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,0.5), 0 8px 20px rgba(0,0,0,0.4);
+    border:1px solid rgba(246,243,238,0.08);
+  }
+  .sa-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.35) contrast(1.05)}
+  .sa-frame.f1{inset:0;z-index:2}
+  .sa-frame.f3{left:24px;bottom:24px;width:240px;height:120px;z-index:4;background:rgba(12,12,13,0.78);backdrop-filter:blur(14px);border:1px solid rgba(246,243,238,0.18);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#f6f3ee;text-align:center;padding:18px}
+  .sa-frame.f3 .big{font-family:var(--serif);font-size:48px;font-weight:600;line-height:1;color:#9a8f7a}
+  .sa-frame.f3 .lbl{margin-top:6px;font-size:10.5px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(246,243,238,0.7)}
+  .sa-tag{
+    position:absolute;left:0;top:78%;z-index:5;
+    background:rgba(246,243,238,0.08);backdrop-filter:blur(14px);
+    border:1px solid rgba(246,243,238,0.15);
+    padding:10px 16px;border-radius:999px;
+    font-size:12px;color:#f6f3ee;display:flex;align-items:center;gap:10px;
+  }
+  .sa-tag .dot{width:7px;height:7px;border-radius:50%;background:#9a8f7a;box-shadow:0 0 12px #9a8f7a}
+
+
+  /* ============== ABOUT (reputation layout) ============== */
+  .about{
+    background:var(--paper);
+    padding:60px 0 120px 48px;
+    position:relative;overflow:hidden;
+  }
+  .about-inner{max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,1fr) 60vw;gap:24px;align-items:start;min-height:640px}
+  .about-left{max-width:520px;margin-left:auto;padding-right:32px}
+  .about-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;font-weight:500}
+  .about-eyebrow::before{content:"";width:32px;height:1px;background:#9a8f7a}
+  .about-left h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(48px, 5.4vw, 76px);line-height:1.02;letter-spacing:-0.015em;color:var(--ink);text-wrap:balance;
+  }
+  .about-left h2 .it{font-style:italic;color:#9a8f7a;font-weight:500}
+  .about-left p{margin-top:32px;font-size:15px;line-height:1.75;color:#4a4a50;max-width:460px;font-weight:400}
+  .about-cta{
+    margin-top:40px;display:inline-flex;align-items:center;gap:14px;
+    background:#9a8f7a;color:#f6f3ee;
+    padding:16px 32px;font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;
+    transition:.25s;border-radius:2px;
+  }
+  .about-cta:hover{background:#7d7461;letter-spacing:0.24em}
+  .about-right{position:relative;height:100%;min-height:640px;display:flex;align-items:flex-start;justify-content:center;width:60vw;margin-right:-40px}
+  .about-statue{
+    width:115%;height:130%;max-height:none;
+    object-fit:contain;object-position:center;
+    filter:drop-shadow(0 40px 80px rgba(0,0,0,0.22));
+    transform:scale(1.15);
+  }
+  .btn-dark{background:var(--ink);color:var(--paper)}
+  .btn-dark .arrow{background:var(--paper);color:var(--ink)}
+  .btn-dark:hover{background:var(--ink-2)}
+  .btn-dark:hover .arrow{transform:rotate(-45deg)}
+  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink-3)}
+  .btn-outline .arrow{background:var(--ink);color:var(--paper)}
+  .btn-outline:hover{background:var(--ink);color:var(--paper)}
+  .btn-outline:hover .arrow{background:var(--paper);color:var(--ink);transform:rotate(-45deg)}
+
+  /* ============== SERVICES (editorial) ============== */
+  .services{
+    background:var(--ink);color:var(--paper);
+    padding:140px 48px;
+    border-top-left-radius:40px;border-top-right-radius:40px;
+    position:relative;overflow:hidden;
+  }
+  .services::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 80% 0%, rgba(154,143,122,0.18), transparent 55%);
+    pointer-events:none;
+  }
+  .services-head{
+    max-width:1320px;margin:0 auto 80px;position:relative;z-index:2;
+    display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;
+  }
+  .services-head .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(246,243,238,0.6);margin-bottom:24px}
+  .services-head .eyebrow::before{content:"";width:36px;height:1px;background:#9a8f7a}
+  .services-head h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(48px, 6vw, 96px);line-height:0.98;letter-spacing:-0.02em;color:#f6f3ee;
+    text-wrap:balance;max-width:900px;
+  }
+  .services-head h2 .it{font-style:italic;color:#9a8f7a;font-weight:400}
+  .services-head .meta{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(246,243,238,0.55);text-align:right}
+  .services-head .meta .count{font-family:var(--serif);font-size:64px;font-weight:500;color:#f6f3ee;line-height:1;letter-spacing:-0.02em;font-style:italic;margin-bottom:8px;display:block}
+
+  .services-list{
+    max-width:1320px;margin:0 auto;position:relative;z-index:2;
+    border-top:1px solid rgba(246,243,238,0.12);
+  }
+  .svc-row{
+    display:grid;grid-template-columns:60px 1.4fr 2fr 220px 60px;
+    align-items:center;gap:32px;
+    padding:36px 0;
+    border-bottom:1px solid rgba(246,243,238,0.12);
+    cursor:pointer;
+    position:relative;
+    transition:padding .35s ease;
+  }
+  .svc-row::before{
+    content:"";position:absolute;left:-48px;right:-48px;top:0;bottom:0;
+    background:linear-gradient(90deg, transparent, rgba(154,143,122,0.08), transparent);
+    opacity:0;transition:opacity .35s ease;pointer-events:none;
+  }
+  .svc-row:hover::before{opacity:1}
+  .svc-row:hover{padding-left:24px}
+  .svc-num{
+    font-family:var(--serif);font-style:italic;font-size:18px;color:#9a8f7a;font-weight:400;
+  }
+  .svc-name{
+    font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.05;color:#f6f3ee;letter-spacing:-0.01em;
+    transition:color .3s ease;
+  }
+  .svc-row:hover .svc-name{color:#fff}
+  .svc-desc{font-size:14px;line-height:1.55;color:rgba(246,243,238,0.6);max-width:440px}
+  .svc-thumb{
+    width:220px;height:140px;border-radius:14px;overflow:hidden;
+    background:#1a1a1c;position:relative;
+    transform:scale(0.92);opacity:0.85;transition:.4s ease;
+  }
+  .svc-thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(0.5) contrast(1.05);transition:.6s ease}
+  .svc-row:hover .svc-thumb{transform:scale(1);opacity:1}
+  .svc-row:hover .svc-thumb img{filter:grayscale(0.1) contrast(1.1);transform:scale(1.06)}
+  .svc-arrow{
+    width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,243,238,0.2);
+    display:grid;place-items:center;color:#f6f3ee;justify-self:end;
+    transition:.3s ease;
+  }
+  .svc-row:hover .svc-arrow{background:#f6f3ee;color:#0c0c0d;border-color:#f6f3ee;transform:rotate(-45deg)}
+
+  .services-foot{max-width:1320px;margin:64px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;position:relative;z-index:2}
+  .services-foot .note{font-size:13px;color:rgba(246,243,238,0.55);max-width:380px;line-height:1.55}
+  .btn-light{background:#f6f3ee;color:#0c0c0d}
+  .btn-light .arrow{background:#0c0c0d;color:#f6f3ee}
+  .btn-light:hover{background:#fff}
+  .btn-light:hover .arrow{transform:rotate(-45deg)}
+
+  /* ============== TESTIMONIAL ============== */
+  .testi{
+    background:var(--ink);color:var(--paper);
+    padding:140px 48px;text-align:center;
+  }
+  .testi-eyebrow{
+    display:inline-block;padding:6px 14px;border:1px solid rgba(246,243,238,0.18);border-radius:999px;
+    font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(246,243,238,0.7);margin-bottom:32px;
+  }
+  .testi-quote{
+    max-width:1000px;margin:0 auto;
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(28px, 3.6vw, 52px);line-height:1.22;
+    text-wrap:pretty;
+  }
+  .testi-quote .em{font-style:italic;color:#9a8f7a}
+  .testi-author{
+    margin-top:48px;display:inline-flex;align-items:center;gap:14px;
+  }
+  .testi-author .ava{
+    width:48px;height:48px;border-radius:50%;background:#3a3a3d;
+    display:grid;place-items:center;font-family:var(--serif);font-weight:600;color:#f6f3ee;
+  }
+  .testi-author .who{text-align:left;font-size:13.5px}
+  .testi-author .who .n{font-weight:500;color:#f6f3ee}
+  .testi-author .who .r{color:rgba(246,243,238,0.55);font-size:12px;margin-top:2px}
+
+  /* ============== CONTACT ============== */
+  .contact{
+    background:var(--paper);
+    padding:140px 48px;
+  }
+  .contact-inner{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;
+  }
+  .contact-left h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-0.01em;
+  }
+  .contact-left h2 .it{font-style:italic;color:#5a5a60;font-weight:400}
+  .contact-left p{margin-top:24px;font-size:15px;line-height:1.65;color:var(--muted);max-width:440px}
+  .contact-info{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+  .info-row{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--ink)}
+  .info-row .ico{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--paper-3);
+    display:grid;place-items:center;color:var(--ink);flex-shrink:0;
+  }
+  .info-row .ico svg{width:16px;height:16px}
+  .info-row .lbl{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .info-row .val{font-weight:500}
+
+  .contact-form{
+    background:var(--paper-2);border-radius:24px;padding:36px;
+    border:1px solid var(--paper-3);
+  }
+  .contact-form h3{font-family:var(--serif);font-size:28px;font-weight:600;margin-bottom:24px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .field input, .field select, .field textarea{
+    width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--paper-3);
+    background:var(--paper);font-family:inherit;font-size:14px;color:var(--ink);
+    transition:.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--ink)}
+  .field textarea{resize:vertical;min-height:100px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-submit{
+    width:100%;justify-content:center;margin-top:8px;
+  }
+
+  /* ============== FOOTER ============== */
+  .footer{
+    background:var(--ink);color:var(--paper);
+    padding:80px 48px 32px;
+  }
+  .foot-grid{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;
+    padding-bottom:48px;border-bottom:1px solid rgba(246,243,238,0.1);
+  }
+  .foot-brand{font-family:var(--serif);font-size:42px;font-weight:600;letter-spacing:0.04em}
+  .foot-tag{margin-top:16px;font-size:13.5px;color:rgba(246,243,238,0.55);max-width:300px;line-height:1.6}
+  .foot-col h4{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(246,243,238,0.5);margin-bottom:18px;font-weight:500}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:rgba(246,243,238,0.85);transition:.2s}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{
+    max-width:1320px;margin:0 auto;padding-top:24px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;color:rgba(246,243,238,0.4);
+  }
+
+  /* ============== SUCCESS CASES ============== */
+  .cases{
+    background:var(--paper);
+    padding:140px 48px;
+  }
+  .cases-head{max-width:1320px;margin:0 auto 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+  .cases-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-0.01em}
+  .cases-head h2 .it{font-style:italic;color:#5a5a60;font-weight:400}
+  .cases-head p{font-size:15px;line-height:1.65;color:var(--muted);max-width:380px}
+  .cases-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+  .case{
+    position:relative;border-radius:20px;overflow:hidden;
+    background:#1a1a1c;color:#f6f3ee;
+    min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:28px;cursor:pointer;transition:.3s;
+    border:1px solid transparent;
+  }
+  .case:hover{transform:translateY(-4px)}
+  .case::before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(0.4) contrast(1.05);transition:transform .8s ease}
+  .case:hover::before{transform:scale(1.05)}
+  .case::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 30%, rgba(12,12,13,0.92) 100%)}
+  .case > *{position:relative;z-index:2}
+  .case .tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(246,243,238,0.14);backdrop-filter:blur(10px);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#f6f3ee;align-self:flex-start;margin-bottom:14px}
+  .case h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;color:#f6f3ee;margin-bottom:6px;text-wrap:pretty}
+  .case .meta{font-size:12.5px;color:rgba(246,243,238,0.7)}
+  .case.big{grid-row:span 2;min-height:580px}
+  .case.big h3{font-size:36px}
+  .case.stat-card{background:var(--ink);min-height:280px;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+  .case.stat-card::before, .case.stat-card::after{display:none}
+  .case.stat-card .num{font-family:var(--serif);font-size:96px;font-weight:500;line-height:1;color:#f6f3ee;letter-spacing:-0.02em}
+  .case.stat-card .num .pct{font-size:48px;color:#9a8f7a;font-style:italic}
+  .case.stat-card .lbl{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(246,243,238,0.6);margin-top:auto}
+  .case-c1::before{background-image:url('assets/judge-portrait.jpg')}
+  .case-c2::before{background-image:url('assets/team-portrait.jpg')}
+  .case-c3::before{background-image:url('assets/judge-portrait.jpg');filter:grayscale(0.6) contrast(1.1)}
+  .case-c4::before{background-image:url('assets/team-portrait.jpg');filter:grayscale(0.6) contrast(1.1)}
+
+  /* ============== WHATSAPP FAB ============== */
+  .wa-fab{
+    position:fixed;right:24px;bottom:24px;z-index:200;
+    width:60px;height:60px;border-radius:50%;
+    background:#25D366;color:#fff;
+    display:grid;place-items:center;
+    box-shadow:0 12px 28px rgba(37,211,102,0.4), 0 4px 12px rgba(0,0,0,0.2);
+    transition:.25s;
+    animation: waPulse 2.4s ease-in-out infinite;
+  }
+  .wa-fab:hover{transform:scale(1.08);box-shadow:0 16px 36px rgba(37,211,102,0.5)}
+  .wa-fab svg{width:30px;height:30px}
+  @keyframes waPulse{
+    0%,100%{box-shadow:0 12px 28px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.5)}
+    50%{box-shadow:0 12px 28px rgba(37,211,102,0.4), 0 0 0 18px rgba(37,211,102,0)}
+  }
+  .wa-fab .tip{
+    position:absolute;right:72px;top:50%;transform:translateY(-50%);
+    background:#0c0c0d;color:#f6f3ee;padding:8px 14px;border-radius:10px;font-size:12.5px;
+    white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;
+  }
+  .wa-fab .tip::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%) rotate(45deg);width:10px;height:10px;background:#0c0c0d}
+  .wa-fab:hover .tip{opacity:1;right:78px}
+
+  /* footer logo */
+  .foot-logo-img{height:64px;width:auto;filter:brightness(0) invert(1);opacity:0.95;margin-bottom:12px}
+
+  /* rotating word */
+  .rotator{display:inline-block;position:relative;color:#9a8f7a;font-style:italic;min-width:2ch}
+  .rotator span{display:inline-block;transition:opacity .35s ease, transform .45s cubic-bezier(.5,1.6,.5,1)}
+  .rotator span.out{opacity:0;transform:translateY(-12px)}
+  .rotator span.in{opacity:1;transform:translateY(0)}
+
+  /* responsive */
+  @media (max-width: 960px){
+    .nav{padding:8px 8px 8px 18px}
+    .nav-links{display:none}
+    .hero{padding:100px 20px 0}
+    .hero-grid{grid-template-columns:1fr;gap:0}
+    .hero-photo{height:520px;margin-top:24px}
+    .hero-stats{grid-template-columns:repeat(2,1fr);gap:24px}
+    .stat{border-left:none;padding:0}
+    .services-head{grid-template-columns:1fr}
+    .services-head .meta{text-align:left}
+    .svc-row{grid-template-columns:1fr;gap:14px;padding:28px 0}
+    .svc-row:hover{padding-left:0}
+    .svc-thumb{width:100%;height:200px}
+    .svc-arrow{display:none}
+    .about-inner{grid-template-columns:1fr;min-height:auto;align-items:start}
+    .about-right{min-height:420px;width:100%;margin-right:0}
+    .about{padding-top:32px}
+    .contact-inner{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .sa-stage{grid-template-columns:1fr;padding:80px 20px;gap:24px}
+    .sa-collage{height:50vh;min-height:380px}
+    .cases-head{grid-template-columns:1fr}
+    .cases-grid{grid-template-columns:1fr}
+    .case.big{grid-row:auto;min-height:380px}
+    .about, .services, .contact, .testi{padding-left:20px;padding-right:20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <img src="assets/logo-veco.png" alt="VECO" />
+  </a>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#casos">Casos</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="#contacto" class="nav-cta">
+    Consulta Gratis
+    <span class="arrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </span>
+  </a>
+</nav>
+
+<!-- ============== HERO ============== -->
+<section class="hero" id="inicio">
+  <div class="hero-grain"></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot"></span>Despacho Jurídico · Texcoco, Edo. Méx.</span>
+      <h1 class="hero-title">
+        Defensa legal con <span class="rotator" id="heroRotator"><span class="in">sensibilidad</span></span><br/>humana.
+      </h1>
+      <p class="hero-sub">
+        Representación legal especializada y asistencia psicológica integral.
+        Acompañamos cada proceso con rigor jurídico, claridad y empatía —
+        porque detrás de cada caso, hay una persona.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-primary">
+          Iniciar mi caso
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </a>
+        <a href="#servicios" class="btn btn-ghost">
+          Conocer servicios
+          <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <span class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4M12 2L4 7v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V7l-8-5z"/></svg>
+        Cédula Profesional Verificada
+      </span>
+      <img src="assets/judge-portrait.jpg" alt="Representación legal" />
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="num">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        12<span style="font-size:24px">+</span>
+      </div>
+      <div class="lbl">Años de Experiencia</div>
+    </div>
+    <div class="stat">
+      <div class="num">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        96<span style="font-size:24px">%</span>
+      </div>
+      <div class="lbl">Casos Resueltos</div>
+    </div>
+    <div class="stat">
+      <div class="num">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        450<span style="font-size:24px">+</span>
+      </div>
+      <div class="lbl">Casos Atendidos</div>
+    </div>
+    <div class="stat">
+      <div class="num">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        100<span style="font-size:24px">%</span>
+      </div>
+      <div class="lbl">Confidencialidad</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SCROLL ANIMATION ============== -->
+<section class="scroll-anim">
+  <div class="scroll-anim-sticky">
+    <div class="sa-bgword" id="saBgWord">Justicia</div>
+    <div class="sa-stage">
+      <div class="sa-text" id="saText">
+        <div class="sa-eyebrow">Una nueva forma de ejercer el Derecho</div>
+        <h2>Donde el Derecho<br/>se encuentra con<br/><span class="it big">la Empatía.</span></h2>
+        <p>Combinamos estrategia jurídica rigurosa con acompañamiento psicológico profesional. Nuestro enfoque integral atiende tanto el proceso legal como el bienestar emocional de quien lo vive.</p>
+        <div class="sa-pillars">
+          <div class="sa-pillar"><span class="num">01</span><div class="body"><h4>Análisis riguroso</h4><p>Cada caso recibe un diagnóstico jurídico detallado antes de definir la estrategia.</p></div></div>
+          <div class="sa-pillar"><span class="num">02</span><div class="body"><h4>Acompañamiento humano</h4><p>Psicólogas certificadas trabajan junto al equipo legal en cada etapa.</p></div></div>
+          <div class="sa-pillar"><span class="num">03</span><div class="body"><h4>Comunicación clara</h4><p>Te explicamos cada decisión sin tecnicismos. Decides informado.</p></div></div>
+        </div>
+      </div>
+      <div class="sa-collage" id="saCollage">
+        <div class="sa-frame f1"><img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1600&q=80" alt="Justicia"/></div>
+        <div class="sa-frame f3">
+          <div class="big">12+</div>
+          <div class="lbl">Años defendiendo<br/>derechos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section class="about" id="nosotros">
+  <div class="about-inner">
+    <div class="about-left">
+      <span class="about-eyebrow">Sobre VECO</span>
+      <h2>Defendiendo<br/>tu <span class="it">Reputación</span><br/>y tus Derechos</h2>
+      <p>Por más de una década hemos representado a clientes en toda la República Mexicana, abordando cada caso con la dedicación y el rigor que merecen. Nuestro enfoque combina experiencia legal sólida con un acompañamiento humano cercano — garantizando un servicio con la más alta calidad jurídica y un trato profesional en todo momento.</p>
+      <a href="#contacto" class="about-cta">Sobre Nosotros</a>
+    </div>
+    <div class="about-right">
+      <img class="about-statue" src="assets/lady-justice.png" alt="Dama de la Justicia"/>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICES ============== -->
+<section class="services" id="servicios">
+  <div class="services-head">
+    <div>
+      <div class="eyebrow">Áreas de Práctica</div>
+      <h2>Especialistas en cada <span class="it">disciplina del Derecho.</span></h2>
+    </div>
+    <div class="meta"><span class="count">06</span>Áreas<br/>de Práctica</div>
+  </div>
+
+  <div class="services-list">
+    <a class="svc-row" href="#contacto">
+      <div class="svc-num">01</div>
+      <div class="svc-name">Litigación Penal</div>
+      <div class="svc-desc">Defensa especializada en juicios orales, teoría del delito y audiencias penales. Equipo con sólida formación académica y experiencia probada.</div>
+      <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=900&q=80" alt=""/></div>
+      <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    </a>
+    <a class="svc-row" href="#contacto">
+      <div class="svc-num">02</div>
+      <div class="svc-name">Derecho Familiar</div>
+      <div class="svc-desc">Acompañamiento integral en divorcios, custodia, pensiones y violencia familiar. Asistencia psicológica incluida para todas las partes.</div>
+      <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=900&q=80" alt=""/></div>
+      <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    </a>
+    <a class="svc-row" href="#contacto">
+      <div class="svc-num">03</div>
+      <div class="svc-name">Derecho Laboral</div>
+      <div class="svc-desc">Asesoría a trabajadores y empresas: despidos injustificados, indemnizaciones, conciliación y representación ante autoridades laborales.</div>
+      <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=900&q=80" alt=""/></div>
+      <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    </a>
+    <a class="svc-row" href="#contacto">
+      <div class="svc-num">04</div>
+      <div class="svc-name">Derecho Civil &amp; Mercantil</div>
+      <div class="svc-desc">Contratos, sucesiones, arrendamientos y litigios mercantiles. Soluciones precisas para personas físicas y morales.</div>
+      <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=900&q=80" alt=""/></div>
+      <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    </a>
+    <a class="svc-row" href="#contacto">
+      <div class="svc-num">05</div>
+      <div class="svc-name">Asistencia Psicológica</div>
+      <div class="svc-desc">Atención psicológica especializada para víctimas, testigos y familiares. Apoyo emocional y peritajes psicológicos certificados.</div>
+      <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80" alt=""/></div>
+      <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    </a>
+    <a class="svc-row" href="#contacto">
+      <div class="svc-num">06</div>
+      <div class="svc-name">Representación Integral</div>
+      <div class="svc-desc">Defensa profesional diseñada para proteger tus intereses durante todo el proceso jurídico, con estrategia clara y comunicación constante.</div>
+      <div class="svc-thumb"><img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=900&q=80" alt=""/></div>
+      <div class="svc-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
+    </a>
+  </div>
+
+  <div class="services-foot">
+    <p class="note">¿No encuentras tu caso? Atendemos consultas en todas las áreas del Derecho mexicano. Primera consulta sin costo.</p>
+    <a href="#contacto" class="btn btn-light">Iniciar mi caso<span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ============== SUCCESS CASES ============== -->
+<section class="cases" id="casos">
+  <div class="cases-head">
+    <div>
+      <div class="about-eyebrow" style="margin-bottom:24px">Casos de Éxito</div>
+      <h2>Resultados que <span class="it">hablan por sí mismos.</span></h2>
+    </div>
+    <div>
+      <p>Más de 450 casos resueltos en una década. Cada uno representa una persona que recuperó su tranquilidad, su patrimonio o su libertad.</p>
+    </div>
+  </div>
+  <div class="cases-grid">
+    <article class="case big case-c1">
+      <span class="tag">Penal · Estado de México</span>
+      <h3>Absolución completa en juicio oral por imputación falsa</h3>
+      <div class="meta">2024 · 8 meses de litigio · Cliente exonerado</div>
+    </article>
+    <article class="case case-c2">
+      <span class="tag">Familiar · Toluca</span>
+      <h3>Custodia compartida con asistencia psicológica integral</h3>
+      <div class="meta">2023 · Acuerdo en 4 meses</div>
+    </article>
+    <article class="case stat-card">
+      <div class="num">96<span class="pct">%</span></div>
+      <div class="lbl">Casos resueltos<br/>favorablemente</div>
+    </article>
+    <article class="case case-c3">
+      <span class="tag">Laboral · CDMX</span>
+      <h3>Indemnización por despido injustificado · 18 meses recuperados</h3>
+      <div class="meta">2024 · Conciliación exitosa</div>
+    </article>
+    <article class="case case-c4">
+      <span class="tag">Civil · Guanajuato</span>
+      <h3>Recuperación de inmueble en sucesión testamentaria</h3>
+      <div class="meta">2023 · Patrimonio asegurado</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============== TESTIMONIAL ============== -->
+<section class="testi">
+  <span class="testi-eyebrow">Testimonios</span>
+  <p class="testi-quote">
+    "VECO no solo me defendió legalmente — <span class="em">me acompañó como persona</span>.
+    Su equipo escuchó, explicó cada paso con paciencia y me ayudó a recuperar mi tranquilidad."
+  </p>
+  <div class="testi-author">
+    <div class="ava">M</div>
+    <div class="who">
+      <div class="n">María González</div>
+      <div class="r">Cliente · Caso Familiar · Toluca</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="about-eyebrow" style="margin-bottom:24px">Agenda tu consulta</div>
+      <h2>Hablemos de <span class="it">tu caso.</span></h2>
+      <p>Primera consulta sin costo. Atendemos personalmente cada solicitud y te respondemos en menos de 15 minutos durante horario laboral.</p>
+
+      <div class="contact-info">
+        <div class="info-row">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z"/></svg></span>
+          <div><div class="lbl">WhatsApp / Tel</div><div class="val">+52 595 123 4567</div></div>
+        </div>
+        <div class="info-row">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+          <div><div class="lbl">Email</div><div class="val">contacto@veco.legal</div></div>
+        </div>
+        <div class="info-row">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><div class="lbl">Oficina</div><div class="val">Texcoco, Estado de México</div></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Gracias. Te contactaremos en breve.');">
+      <h3>Cuéntanos sobre tu caso</h3>
+      <div class="field-row">
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre completo" required />
+        </div>
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="tel" placeholder="+52" required />
+        </div>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" placeholder="tu@correo.com" required />
+      </div>
+      <div class="field">
+        <label>Área de interés</label>
+        <select required>
+          <option value="">Selecciona un área</option>
+          <option>Derecho Penal</option>
+          <option>Derecho Familiar</option>
+          <option>Derecho Laboral</option>
+          <option>Derecho Civil / Mercantil</option>
+          <option>Asistencia Psicológica</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Describe tu situación</label>
+        <textarea placeholder="Cuéntanos brevemente lo que necesitas. Toda información es confidencial."></textarea>
+      </div>
+      <button type="submit" class="btn btn-dark form-submit">
+        Enviar solicitud
+        <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <img class="foot-logo-img" src="assets/logo-veco.png" alt="VECO" />
+      <p class="foot-tag">Representación legal especializada y asistencia psicológica. Texcoco, Estado de México — atendemos toda la República.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#">Penal</a></li>
+        <li><a href="#">Familiar</a></li>
+        <li><a href="#">Laboral</a></li>
+        <li><a href="#">Civil</a></li>
+        <li><a href="#">Asistencia Psicológica</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Despacho</h4>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#">Equipo</a></li>
+        <li><a href="#">Casos de éxito</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Aviso de Privacidad</a></li>
+        <li><a href="#">Términos</a></li>
+        <li><a href="#">Confidencialidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 VECO Despacho Jurídico. Todos los derechos reservados.</span>
+    <span>Hecho con rigor en Texcoco, México.</span>
+  </div>
+</footer>
+
+<script>
+/* ============ Scroll animation: collage parallax ============ */
+(function(){
+  const section = document.querySelector('.scroll-anim');
+  const collage = document.getElementById('saCollage');
+  const text = document.getElementById('saText');
+  const bgWord = document.getElementById('saBgWord');
+  if (!section) return;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function lerp(a,b,t){return a+(b-a)*t}
+  function update(){
+    const rect = section.getBoundingClientRect();
+    const total = section.offsetHeight - window.innerHeight;
+    const scrolled = clamp(-rect.top, 0, total);
+    const p = total > 0 ? scrolled / total : 0;
+    if (text) text.style.transform = `translateY(${lerp(60, -30, p)}px)`;
+    if (bgWord) bgWord.style.transform = `translate(calc(-50% + ${lerp(-200, 200, p)}px), -50%) scale(${lerp(0.95, 1.1, p)})`;
+  }
+  let raf;
+  function onScroll(){ if (raf) return; raf = requestAnimationFrame(()=>{ update(); raf = null; }); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+
+/* ============ Hero rotator ============ */
+(function(){
+  const el = document.getElementById('heroRotator');
+  if (!el) return;
+  const words = ['sensibilidad','rigor','empatía','estrategia','claridad','firmeza'];
+  let i = 0;
+  setInterval(()=>{
+    const cur = el.querySelector('span');
+    if (!cur) return;
+    cur.classList.remove('in'); cur.classList.add('out');
+    setTimeout(()=>{
+      i = (i+1) % words.length;
+      const next = document.createElement('span');
+      next.textContent = words[i];
+      next.className = 'out';
+      el.innerHTML = '';
+      el.appendChild(next);
+      requestAnimationFrame(()=>{ next.classList.remove('out'); next.classList.add('in'); });
+    }, 350);
+  }, 2400);
+})();
+
+/* Smooth-scroll nav */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    const t = document.querySelector(id);
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+</script>
+
+<!-- ============== WHATSAPP FAB ============== -->
+<a href="https://wa.me/525951234567?text=Hola%20VECO%2C%20me%20gustar%C3%ADa%20una%20consulta" target="_blank" rel="noopener" class="wa-fab" aria-label="WhatsApp">
+  <span class="tip">Chatea con nosotros</span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+</a>
+
+</body>
+</html>
